@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentshield"
+dynamic = ["version"]
+description = "Security scanner for AI agent and MCP server configurations"
+readme = "README.md"
+requires-python = ">=3.9"
+keywords = ["security", "mcp", "ai-agent", "llm", "prompt-injection", "supply-chain", "sarif", "devsecops"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/OWNER/agentshield"
+Issues = "https://github.com/OWNER/agentshield/issues"
+
+[project.scripts]
+agentshield = "agentshield.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "agentshield.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
