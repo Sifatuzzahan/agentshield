@@ -1,6 +1,6 @@
 # AgentShield
 
-[![CI](https://github.com/OWNER/agentshield/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/agentshield/actions/workflows/ci.yml)
+[![CI](https://github.com/Sifatuzzahan/agentshield/actions/workflows/ci.yml/badge.svg)](https://github.com/Sifatuzzahan/agentshield/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)
 ![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
@@ -23,7 +23,7 @@ AI agents now read your files, call APIs and run commands. Every MCP server you 
 Requires Python 3.9 or newer.
 
 ```bash
-git clone https://github.com/OWNER/agentshield.git
+git clone https://github.com/Sifatuzzahan/agentshield.git
 cd agentshield
 pip install .
 ```
@@ -31,7 +31,7 @@ pip install .
 Or install straight from GitHub without cloning:
 
 ```bash
-pip install git+https://github.com/OWNER/agentshield.git
+pip install git+https://github.com/Sifatuzzahan/agentshield.git
 ```
 
 Check it works:
@@ -149,7 +149,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: OWNER/agentshield@v0.1.0
+      - uses: Sifatuzzahan/agentshield@v0.1.0
         with:
           path: .
           fail-on: high
@@ -174,7 +174,7 @@ AgentShield is a static scanner. It checks what is written in your config files;
 ## Development
 
 ```bash
-git clone https://github.com/OWNER/agentshield.git
+git clone https://github.com/Sifatuzzahan/agentshield.git
 cd agentshield
 pip install -e ".[dev]"
 pytest

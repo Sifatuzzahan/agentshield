@@ -5,7 +5,7 @@ Thanks for helping make AI agents safer! Bug reports, new rules and documentatio
 ## Setup
 
 ```bash
-git clone https://github.com/OWNER/agentshield.git
+git clone https://github.com/Sifatuzzahan/agentshield.git
 cd agentshield
 pip install -e ".[dev]"
 pytest
