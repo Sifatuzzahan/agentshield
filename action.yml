@@ -1,0 +1,44 @@
+name: "AgentShield"
+description: "Scan AI agent and MCP server configurations for security risks."
+author: "AgentShield contributors"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  path:
+    description: "File or folder to scan"
+    required: false
+    default: "."
+  fail-on:
+    description: "Fail the step when a finding at or above this severity exists (info, low, medium, high, critical, never)"
+    required: false
+    default: "high"
+  format:
+    description: "Report format (text, json, sarif, markdown, html)"
+    required: false
+    default: "sarif"
+  output:
+    description: "Report file path"
+    required: false
+    default: "agentshield.sarif"
+
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install AgentShield
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+      run: python -m pip install "$ACTION_PATH"
+    - name: Run AgentShield
+      shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_OUTPUT: ${{ inputs.output }}
+      run: agentshield scan "$INPUT_PATH" --format "$INPUT_FORMAT" --output "$INPUT_OUTPUT" --fail-on "$INPUT_FAIL_ON"
