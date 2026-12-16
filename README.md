@@ -61,6 +61,8 @@ agentshield scan examples/safe-mcp.json
 
 ## Example output
 
+![AgentShield scan output](docs/scan-output.png)
+
 ```text
 AgentShield v0.1.0 - AI agent & MCP security scan
 
@@ -181,6 +183,10 @@ pytest
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a rule. Security issues: see [SECURITY.md](SECURITY.md).
+
+## Author
+
+Built by [Sifatuzzahan](https://github.com/Sifatuzzahan).
 
 ## License
 
